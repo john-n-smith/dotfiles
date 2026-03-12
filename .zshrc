@@ -6,7 +6,7 @@ fpath+=/opt/homebrew/share/zsh/site-functions
 # Make terminal pretty
 setup_prompt() {
     git_prompt() {
-        local branch
+        local branch stash_marker
 
         branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) || return
 
@@ -16,7 +16,11 @@ setup_prompt() {
             branch="${branch}%F{203}*%f"
         fi
 
-        printf ' %s' "$branch"
+        if git rev-parse --verify refs/stash >/dev/null 2>&1; then
+            stash_marker='%F{214}$%f'
+        fi
+
+        printf ' %s%s' "$branch" "$stash_marker"
     }
 
     setopt prompt_subst
