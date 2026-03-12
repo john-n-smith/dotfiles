@@ -576,19 +576,6 @@
 					<key>Text</key>
 					<string>0x1b 0x7f</string>
 				</dict>
-				<key>0xd-0x20000-0x24</key>
-				<dict>
-					<key>Action</key>
-					<integer>12</integer>
-					<key>Apply Mode</key>
-					<integer>1</integer>
-					<key>Escaping</key>
-					<integer>2</integer>
-					<key>Text</key>
-					<string>\n</string>
-					<key>Version</key>
-					<integer>2</integer>
-				</dict>
 				<key>0xf702-0x280000</key>
 				<dict>
 					<key>Action</key>
@@ -790,6 +777,8 @@
 	<real>0.40025666920731706</real>
 	<key>SwapFindNextPrevious</key>
 	<false/>
+	<key>Use background pattern indicator</key>
+	<true/>
 	<key>UseOldStyleDropDownViews</key>
 	<false/>
 	<key>VisualIndicatorForEsc</key>
