@@ -6,7 +6,7 @@ fpath+=/opt/homebrew/share/zsh/site-functions
 # Make terminal pretty
 setup_prompt() {
     git_prompt() {
-        local branch stash_marker
+        local ahead behind branch counts stash_marker sync_marker
 
         branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) || return
 
@@ -20,7 +20,20 @@ setup_prompt() {
             stash_marker='%F{214}$%f'
         fi
 
-        printf ' %s%s' "$branch" "$stash_marker"
+        if counts=$(git rev-list --left-right --count '@{upstream}...HEAD' 2>/dev/null); then
+            behind=${counts%%	*}
+            ahead=${counts##*	}
+
+            if [[ "$ahead" -gt 0 && "$behind" -gt 0 ]]; then
+                sync_marker='%F{214}↕%f'
+            elif [[ "$ahead" -gt 0 ]]; then
+                sync_marker='%F{70}↑%f'
+            elif [[ "$behind" -gt 0 ]]; then
+                sync_marker='%F{214}↓%f'
+            fi
+        fi
+
+        printf ' %s%s%s' "$branch" "$stash_marker" "$sync_marker"
     }
 
     setopt prompt_subst
