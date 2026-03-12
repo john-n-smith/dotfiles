@@ -3,12 +3,27 @@
 # this is required for M2 homebrew installs
 fpath+=/opt/homebrew/share/zsh/site-functions
 
-# Make termianl pretty
-autoload -U promptinit; promptinit
-prompt pure
-prompt_newline='%666v'
-PROMPT=" $PROMPT"
-zstyle :prompt:pure:git:stash show yes
+# Make terminal pretty
+setup_prompt() {
+    git_prompt() {
+        local branch
+
+        branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) || return
+
+        if ! git diff --quiet 2>/dev/null \
+            || ! git diff --cached --quiet 2>/dev/null \
+            || [[ -n $(git ls-files --others --exclude-standard 2>/dev/null) ]]; then
+            branch="${branch}%F{203}*%f"
+        fi
+
+        printf ' %s' "$branch"
+    }
+
+    setopt prompt_subst
+    PROMPT='%F{33}%~%f$(git_prompt)%F{161}❯%f '
+}
+
+setup_prompt
 
 # syntax highlighting
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
