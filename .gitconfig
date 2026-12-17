@@ -1,7 +1,7 @@
 [user]
 	name = John Smith
 	email = john@skinandme.com
-	signingkey = D8F0CF15A5FC40AF
+	signingkey = /Users/john/.ssh/id_rsa.pub
 
 [alias]
 	ec = config --global -e
@@ -16,7 +16,7 @@
 	lol = log --oneline --graph --decorate
 	branch = branch -vv
 	wipe = !git add -A && git commit -qm 'WIPE SAVEPOINT' && git reset HEAD~1 --hard
-	trim = !~/git/john-n-smith/dotfiles/scripts/git-trim-branches.sh
+	trim = !~/dotfiles/scripts/git-trim-branches.sh
 
 [color]
 	ui = true
@@ -30,7 +30,7 @@
 	trustctime = false
 
 [commit]
-	gpgsign = false
+	gpgsign = true
 
 [url "ssh://git@github.com/"]
   insteadOf = https://github.com/
@@ -38,6 +38,7 @@
 	branch = false
 [gpg]
 	program = gpg
+	format = ssh
 [merge]
 	conflictstyle = diff3
 [filter "lfs"]
@@ -45,3 +46,5 @@
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+[gpg "ssh"]
+	allowedSignersFile = /Users/john/.ssh/allowed_signers

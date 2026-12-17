@@ -54,3 +54,7 @@ setopt interactivecomments
 
 # Fuzzy finder
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+harbour() {
+    ~/.ssh/harbour-signing.sh "$@"
+}
