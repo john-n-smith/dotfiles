@@ -52,6 +52,24 @@ ln -s ~/dotfiles/.zprofile ~/.zprofile
 ln -s ~/dotfiles/.zshrc ~/.zshrc
 ln -s ~/dotfiles/ssh/config ~/.ssh/config
 ln -s ~/dotfiles/rclone/rclone.conf ~/.config/rclone/rclone.conf
+ln -s ~/dotfiles/scripts/harbour-signing.sh ~/.ssh/harbour-signing.sh
+```
+
+#### Harbour signing
+
+Use the existing `harbour` Colima profile with `vm_forward_ssh_agent` enabled.
+If the VM already uses another agent, finish active sessions and run `colima stop -p harbour` on the Mac.
+
+Run `harbour shell` on the Mac. The wrapper loads the matching key into a dedicated agent.
+It checks that the Mac agent and the VM each report only that key.
+The wrapper sets no expiry. Closing the shell leaves the key available to the VM.
+
+In the VM, check the fingerprint with `ssh-add -l`. Configure your Git name and email before enabling signing.
+
+```sh
+git config --global user.signingkey "key::$(ssh-add -L)"
+git config --global gpg.format ssh
+git config --global commit.gpgsign true
 ```
 
 ### 6. Sync files
