@@ -24,7 +24,18 @@
 - `echo "pinentry-program /usr/local/bin/pinentry-mac" >> ~/.gnupg/gpg-agent.conf`
 - `killall gpg-agent`
 - `echo "test" | gpg --clearsign` - test
-- `git log --show-signature -1` - verify a signed commit
+
+#### Git commit signing
+
+Git signs commits with SSH. Restore the public key alongside the private key.
+If the public key is missing, run `ssh-keygen -y -f ~/.ssh/id_rsa > ~/.ssh/id_rsa.pub`.
+
+Add the following entry to `~/.ssh/allowed_signers` to verify your own commits.
+Replace the placeholder with the contents of `~/.ssh/id_rsa.pub`.
+
+```text
+john@skinandme.com <public key>
+```
 
 ### 5. Check out and link dotfiles
 - `mkdir ~/git ~/git/john-n-smith`
