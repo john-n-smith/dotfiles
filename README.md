@@ -38,16 +38,21 @@ john@skinandme.com <public key>
 ```
 
 ### 5. Check out and link dotfiles
-- `mkdir ~/git ~/git/john-n-smith`
-- `git clone https://github.com/john-n-smith/dotfiles.git ~/git/john-n-smith/dotfiles`
-- ```
-  ln -s ~/git/john-n-smith/dotfiles/.gitattributes ~/.gitattributes \
-  && ln -s ~/git/john-n-smith/dotfiles/.gitconfig ~/.gitconfig \
-  && ln -s ~/git/john-n-smith/dotfiles/.zprofile ~/.zprofile \
-  && ln -s ~/git/john-n-smith/dotfiles/.zshrc ~/.zshrc \
-  && ln -s ~/git/john-n-smith/dotfiles/ssh/config ~/.ssh/config \
-  && ln -s ~/git/john-n-smith/dotfiles/rclone/rclone.conf ~/.config/rclone/rclone.conf
-  ```
+
+Keep the Mac checkout outside Harbour's writable workspace.
+Use `~/git/john-n-smith/dotfiles` for development.
+Review changes before you pull them into `~/dotfiles`.
+
+```sh
+git clone https://github.com/john-n-smith/dotfiles.git ~/dotfiles
+mkdir -p ~/.config/rclone
+ln -s ~/dotfiles/.gitattributes ~/.gitattributes
+ln -s ~/dotfiles/.gitconfig ~/.gitconfig
+ln -s ~/dotfiles/.zprofile ~/.zprofile
+ln -s ~/dotfiles/.zshrc ~/.zshrc
+ln -s ~/dotfiles/ssh/config ~/.ssh/config
+ln -s ~/dotfiles/rclone/rclone.conf ~/.config/rclone/rclone.conf
+```
 
 ### 6. Sync files
 Documents and Desktop are synced via iCloud Drive. `~/git` is synced using rclone.
@@ -62,5 +67,5 @@ It's probably quickest to check out all repos using git, then use the following 
 ### 7. Configure iTerm
 - Install Inconsolata-g from https://github.com/chrissimpkins/codeface/tree/master/fonts/inconsolata-g
 - iTerm > Settings > General > Preferences
-- Load preferences from `~/git/john-n-smith/dotfiles/iterm`
+- Load preferences from `~/dotfiles/iterm`
 - Save changes to the folder when iTerm quits
